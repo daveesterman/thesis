@@ -107,4 +107,9 @@ class Filter:
             if (simScore != None) and (item in self.data[user]):
                 total += self.getWeightedItemScore(user1, user, item)
                 simTotal += simScore
+        if simTotal == 0:
+            # No other user shares this item with a known similarity, so there
+            # is no weighted average to divide by; the score is unknown, and
+            # getRecommendations already ranks a 0 below every real score.
+            return 0
         return total/simTotal
